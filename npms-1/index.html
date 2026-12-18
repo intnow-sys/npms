@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NPMS 설비관리 솔루션 · SOLRI SYSTEM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bm%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231f5fd0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230d2340%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%229%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M20%202%20L37%2020%20L20%2038%20L3%2020%20Z%22%20fill%3D%22none%22%20stroke%3D%22url%28%23bm%29%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M12.5%2024.5%20C12.5%2017%2027.5%2022%2027.5%2015.5%22%20fill%3D%22none%22%20stroke%3D%22url%28%23bm%29%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="NPMS 설비관리 솔루션 소개 웹사이트입니다. SAP PM 데이터를 받아 설비 신뢰성, OEE, 통지·오더, 예방정비, 비용 등 30개 지표를 보여주는 서비스의 회사·솔루션·기능·도입 절차·문의 섹션으로 구성됩니다. 흰 바탕에 네이비·블루 포인트를 쓴 SOLRI SYSTEM(dxk.co.kr) 스타일 기업 홈페이지, 솔루션 랜딩 페이지 형태입니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--bg2:#f4f7fb;--ink:#0d2340;--mute:#475569;--line:#e4eaf3;--line2:#cfd8e6;--card:#ffffff;--lime:#1f5fd0;--vio:#14305a;--cy:#2b78e4;--soft:#eaf1fd;--bl:#bcd1f5;--red:#c2410c;--amb:#a16207;--ok:#15803d;--sh1:0 1px 2px rgba(13,35,64,.05),0 10px 26px rgba(13,35,64,.06);--sh2:0 2px 6px rgba(13,35,64,.06),0 20px 46px rgba(13,35,64,.1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.12;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5.4vw,58px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:19px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.tbd{color:var(--amb);font-weight:600}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.logo svg{width:30px;height:30px;flex:none}
+.logo small{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.08em;border-left:1px solid var(--line2);padding-left:10px;margin-left:2px}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{padding:10px 12px;border-radius:999px;color:var(--mute);font-size:15px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--card)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.on{background:linear-gradient(100deg,#1f5fd0 10%,#2b78e4 45%,#14305a 92%);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(31,95,208,.25)}
+.btn:not(.on){background:#fff;border-color:var(--line2)}
+.btn:hover{transform:translateY(-1px)}.btn{transition:transform .2s}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+header .btn{min-height:40px;padding:0 16px}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 88px;background:
+ radial-gradient(1100px 460px at 82% -10%,#e7effc 0%,rgba(231,239,252,0) 62%),
+ linear-gradient(rgba(13,35,64,.05) 1px,transparent 1px) 0 0/56px 56px,
+ linear-gradient(90deg,rgba(13,35,64,.05) 1px,transparent 1px) 0 0/56px 56px,
+ linear-gradient(#f4f7fb 0%,#f8fbff 58%,#fff 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E")}
+.hero::after{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-160px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(31,95,208,.18),transparent 62%)}
+.hero .wrap{position:relative;z-index:1}
+.hero .mark{position:absolute;right:4%;bottom:-60px;width:340px;height:340px;opacity:.09;pointer-events:none;z-index:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+.hero p.lead{color:var(--mute);font-size:18px;margin:22px 0 30px;max-width:34em}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute);margin-bottom:22px}
+.pill{background:#fff;color:var(--vio);border-color:var(--bl);font-weight:600;letter-spacing:.02em}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+/* mock dashboard */
+.mock{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--sh2);overflow:hidden}
+.mock .bar{background:linear-gradient(160deg,#16375f 0%,#0d2340 62%);color:#c9d6ea!important;border-bottom:0!important}
+.mock .bar span{background:#ffffff33!important}
+.mock .bar{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.mock .bar span{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.mock .bar em{margin-left:10px;font-style:normal}
+.mbody{padding:18px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px;background:linear-gradient(150deg,#fff,#f4f7fb)}
+.kpi small{display:block;color:var(--mute);font-size:13px}
+.kpi strong{font-size:24px;font-weight:800}
+.kpi .d{font-size:13px;color:var(--ok)}
+.kpi .d.dn{color:var(--red)}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chart{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.chart h4{margin:0 0 10px;font-size:14px;font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px}
+.bars div{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(#9dc0ff,rgba(31,95,208,.5));position:relative}
+.bars div.hi{background:linear-gradient(#2b78e4,#1f5fd0)}
+.xl{display:flex;gap:6px;font-size:13px;color:var(--mute);margin-top:6px}
+.xl span{flex:1;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.tag{font-size:13px;padding:1px 8px;border-radius:999px;border:1px solid var(--line)}
+.tag.r{color:var(--red);background:#fff1ea;border-color:#fed7c3}.tag.y{color:var(--amb);background:#fef9e7;border-color:#fde68a}.tag.g{color:var(--ok);background:#ecfdf3;border-color:#bbf7d0}
+.meter{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 10px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#14305a,#1f5fd0)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+/* sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+section:nth-of-type(even){background:linear-gradient(#fff,#f4f7fb 46%,#fff)}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:end;margin-bottom:48px}
+.sh p{color:var(--mute);font-size:17px}
+.k{color:var(--lime);font-weight:700;font-size:13px;letter-spacing:.14em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.k::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,#1f5fd0,#14305a)}
+@media(max-width:900px){.sh{grid-template-columns:minmax(0,1fr);gap:16px}}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid3,.grid4{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(150deg,#fff,#f4f7fb);box-shadow:var(--sh1);display:flex;flex-direction:column;gap:12px;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.card p{color:var(--mute);font-size:15.5px}
+.card ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--lime);border:1px solid var(--bl)}
+.ico svg{width:22px;height:22px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+dl{margin:0;display:grid;grid-template-columns:8em minmax(0,1fr);row-gap:12px;font-size:15.5px}
+dt{color:var(--mute)}dd{margin:0}
+/* kpi groups */
+.kg{display:grid;gap:12px}
+.kgr{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:14px;align-items:center;font-size:15px}
+.kgr .t{height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.kgr .t i{display:block;height:100%;background:linear-gradient(90deg,#14305a,#1f5fd0)}
+.kgr b{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-size:13.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mute)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.flow div{position:relative;padding:24px 22px 24px 0;border-top:2px solid var(--line)}
+.flow div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px var(--soft)}
+.flow b{display:block;font-size:18px;margin:8px 0 6px}
+.flow p{color:var(--mute);font-size:15px}
+.flow small{color:var(--cy);font-size:13.5px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}}
+/* arch */
+.arch{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:8px}
+.arch .n{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(170deg,rgba(31,95,208,.1),#fff);min-height:170px;box-shadow:var(--sh1)}
+.arch .n:nth-child(3){background:linear-gradient(160deg,#16375f 0%,#0d2340 62%);color:#fff;border-color:transparent}.arch .n:nth-child(3) p{color:#c9d6ea}
+.arch .n h3{margin-bottom:8px}
+.arch .n p{color:var(--mute);font-size:14.5px}
+.arch .ar{color:var(--lime);font-size:26px;text-align:center}
+@media(max-width:900px){.arch{grid-template-columns:minmax(0,1fr)}.arch .ar{transform:rotate(90deg)}}
+/* support */
+details{border:1px solid var(--line);border-radius:16px;padding:0 22px;background:var(--card)}
+details+details{margin-top:10px}
+summary{cursor:pointer;padding:18px 0;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);padding-bottom:18px;font-size:15.5px}
+.news{display:grid;gap:0}
+.news a{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.news a span{color:var(--mute)}
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}
+@media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+form .full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+input,select,textarea{font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:14px}
+.chk input{min-height:auto;width:20px;height:20px}
+#msg{grid-column:1/-1;font-size:15px;color:var(--lime);min-height:1.4em}
+/* footer */
+footer{padding:56px 0 40px;background:linear-gradient(160deg,#16375f 0%,#0d2340 62%);font-size:14.5px;color:#a9b8cf}
+footer .logo{color:#fff!important}footer .logo small{color:#a9b8cf;border-color:#ffffff33}
+footer h5{color:#fff!important}footer .cp{border-color:#ffffff22!important}footer a:hover{color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h5{margin:0 0 10px;color:var(--ink);font-size:15px}
+footer a{display:block;padding:3px 0}
+footer .cp{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;font-size:13.5px}
+@media(max-width:900px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#top" aria-label="NPMS 홈"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5fd0"/><stop offset="1" stop-color="#0d2340"/></linearGradient></defs><path d="M20 2 L37 20 L20 38 L3 20 Z" fill="none" stroke="url(#bm)" stroke-width="1.6"/><path d="M12.5 24.5 C12.5 17 27.5 22 27.5 15.5" fill="none" stroke="url(#bm)" stroke-width="2.2" stroke-linecap="round"/></svg>NPMS<small>SOLRI SYSTEM</small></a>
+ <nav aria-label="주 메뉴">
+  <a href="#about">회사소개</a><a href="#solution">솔루션</a><a href="#features">주요 기능</a><a href="#kpi">관리 지표</a><a href="#process">도입 절차</a><a href="#support">고객지원</a>
+ </nav>
+ <a class="btn on" href="#contact">도입 문의</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="bm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5fd0"/><stop offset="1" stop-color="#0d2340"/></linearGradient></defs><path d="M20 2 L37 20 L20 38 L3 20 Z" fill="none" stroke="url(#bm2)" stroke-width="1.6"/><path d="M12.5 24.5 C12.5 17 27.5 22 27.5 15.5" fill="none" stroke="url(#bm2)" stroke-width="2.2" stroke-linecap="round"/></svg><div class="wrap">
+ <div>
+  <span class="pill"><b></b>SAP PM 연계 설비관리 솔루션</span>
+  <h1>설비 데이터를 매일 아침 한 화면의 판단으로</h1>
+  <p class="lead">NPMS는 SAP PM의 통지·오더·설비 마스터를 하루 한 번 받아 고장, 가동률, 예방정비, 비용을 30개 지표로 정리합니다. 현장과 관리자가 같은 숫자를 보고 다음 정비를 정합니다.</p>
+  <div class="cta"><a class="btn on" href="#contact">데모 요청</a><a class="btn" href="#features">기능 살펴보기</a></div>
+ </div>
+ <div class="mock" aria-label="NPMS 대시보드 화면 예시">
+  <div class="bar"><span></span><span></span><span></span><em>NPMS · 설비 현황 · 플랜트 1000</em></div>
+  <div class="mbody">
+   <div class="kpis" id="mk"></div>
+   <div class="chart"><h4>주간 고장 정지시간 (시간)</h4><div class="bars" id="mb"></div><div class="xl" id="mx"></div></div>
+   <div class="two">
+    <div class="chart"><h4>OEE 구성</h4><div id="mo"></div></div>
+    <div class="chart"><h4>긴급 통지</h4><div id="mn"></div></div>
+   </div>
+  </div>
+ </div>
+</div><div class="wrap"><p class="note">화면의 숫자는 데모용 예시 데이터입니다.</p></div></div>
+
+<section id="about"><div class="wrap">
+ <div class="sh"><div><span class="k">회사소개</span><h2>정비 현장의 기록을 경영의 언어로 바꿉니다</h2></div>
+ <p>SAP PM에 이미 쌓이고 있는 데이터를 새로 입력하게 하지 않고, 그대로 받아서 보는 방식을 택했습니다. 도입 부담은 낮추고, 지표 정의는 표준화합니다.</p></div>
+ <div class="about">
+  <div class="card"><h3>우리가 하는 일</h3>
+   <ul><li>SAP PM/QM 데이터 추출 인터페이스(ABAP) 구축</li><li>설비관리 지표 대시보드 서비스 운영</li><li>지표 정의·목표치 수립 컨설팅</li><li>보고서·회의자료 자동 작성 지원</li></ul></div>
+  <div class="card"><h3>회사 개요</h3>
+   <dl><dt>회사명</dt><dd>SOLRI SYSTEM (ERP 사업부)</dd><dt>대표자</dt><dd class="tbd">{{확인 필요}}</dd><dt>설립</dt><dd class="tbd">{{확인 필요}}</dd><dt>주소</dt><dd class="tbd">{{확인 필요}}</dd><dt>주요 사업</dt><dd>SAP PM/QM·SCM 구축 컨설팅, 설비관리(PM) 솔루션</dd><dt>사업부</dt><dd>웹솔루션 · ERP · AI 사업부</dd><dt>홈페이지</dt><dd><a href="https://dxk.co.kr" style="color:var(--lime)">dxk.co.kr</a> · <a href="https://erp.dxk.co.kr" style="color:var(--lime)">erp.dxk.co.kr</a></dd></dl></div>
+ </div>
+</div></section>
+
+<section id="solution"><div class="wrap">
+ <div class="sh"><div><span class="k">솔루션</span><h2>SAP에서 화면까지, 세 단계로 연결됩니다</h2></div>
+ <p>SAP 안에서 하루치 데이터를 JSON 한 파일로 만들고, NPMS가 받아 저장하고 계산합니다. 별도 DB 연결이나 실시간 RFC 없이 동작합니다.</p></div>
+ <div class="arch">
+  <div class="n"><h3>SAP PM</h3><p>배치 프로그램이 설비·기능위치 마스터, 통지, 오더, 생산 실적을 하루 단위로 추출합니다. HTTP 전송, 메일 첨부, 파일 중 하나를 고릅니다.</p></div>
+  <div class="ar" aria-hidden="true">→</div>
+  <div class="n"><h3>NPMS 수신 서버</h3><p>토큰으로 인증하고 같은 파일의 중복 수신을 막습니다. 받는 즉시 일자·플랜트별 지표를 계산해 저장합니다.</p></div>
+  <div class="ar" aria-hidden="true">→</div>
+  <div class="n"><h3>대시보드</h3><p>PC와 모바일 브라우저에서 30개 지표, 추이, 설비별 순위를 보고 회의자료용으로 내려받습니다.</p></div>
+ </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+ <div class="sh"><div><span class="k">주요 기능</span><h2>현장에서 매일 쓰는 기능만 담았습니다</h2></div>
+ <p>설비 담당자, 정비 반장, 공장장이 각자 필요한 화면을 바로 찾도록 구성했습니다.</p></div>
+ <div class="grid3" id="feat"></div>
+</div></section>
+
+<section id="kpi"><div class="wrap">
+ <div class="sh"><div><span class="k">관리 지표</span><h2>여섯 영역, 30개 지표를 같은 정의로 계산합니다</h2></div>
+ <p>지표 공식은 화면과 서버가 같은 계산 엔진을 씁니다. 목표치는 업계 참고치로 시작하고, 회사 기준이 정해지면 바꿉니다.</p></div>
+ <div class="about">
+  <div class="card"><h3>영역별 지표 수</h3><div class="kg" id="kg"></div></div>
+  <div class="card"><h3>기본 목표치</h3>
+   <div class="kg" id="tg"></div>
+   <p class="note">업계에서 흔히 쓰는 참고치입니다. 회사별 목표는 도입 단계에서 정합니다.</p></div>
+ </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+ <div class="sh"><div><span class="k">도입 절차</span><h2>추출 프로그램 설치부터 첫 화면까지</h2></div>
+ <p>각 단계의 기간은 회사의 SAP 환경과 데이터 상태에 따라 달라지므로 착수 미팅에서 함께 정합니다.</p></div>
+ <div class="flow" id="flow"></div>
+</div></section>
+
+<section id="cases"><div class="wrap">
+ <div class="sh"><div><span class="k">도입 사례</span><h2>사례는 고객 동의를 받은 뒤 공개합니다</h2></div>
+ <p>현재 공개된 도입 사례는 없습니다. 아래 칸은 실제 사례가 확정되면 채웁니다.</p></div>
+ <div class="grid3">
+  <div class="card"><h3 class="tbd">{{확인 필요}}</h3><p>업종 · 플랜트 규모 · 적용 범위</p></div>
+  <div class="card"><h3 class="tbd">{{확인 필요}}</h3><p>업종 · 플랜트 규모 · 적용 범위</p></div>
+  <div class="card"><h3 class="tbd">{{확인 필요}}</h3><p>업종 · 플랜트 규모 · 적용 범위</p></div>
+ </div>
+</div></section>
+
+<section id="support"><div class="wrap">
+ <div class="sh"><div><span class="k">고객지원</span><h2>자주 묻는 질문과 공지</h2></div>
+ <p>설치와 운영에 필요한 문서는 도입 고객에게 함께 제공합니다.</p></div>
+ <div class="about">
+  <div id="faq"></div>
+  <div class="card"><h3>공지사항</h3><div class="news" id="news"></div></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap ct">
+ <div><span class="k">도입 문의</span><h2>지금 쓰는 SAP PM 데이터로 데모를 보여드립니다</h2>
+  <p style="color:var(--mute);margin:18px 0 28px">플랜트 하나, 한 달치 데이터면 충분합니다. 담당자가 회신드립니다.</p>
+  <dl><dt>전화</dt><dd class="tbd">{{확인 필요}}</dd><dt>이메일</dt><dd><a href="mailto:solrisystem@gmail.com" style="color:var(--lime)">solrisystem@gmail.com</a></dd><dt>운영 시간</dt><dd class="tbd">{{확인 필요}}</dd></dl>
+ </div>
+ <form id="f" novalidate>
+  <label>회사명<input id="fc" name="company" required autocomplete="organization"></label>
+  <label>담당자<input id="fn" name="name" required autocomplete="name"></label>
+  <label>이메일<input id="fe" name="email" type="email" required autocomplete="email"></label>
+  <label>연락처<input id="fp" name="phone" type="tel" autocomplete="tel"></label>
+  <label class="full">관심 분야<select id="fs" name="topic"><option>NPMS 대시보드 데모</option><option>SAP PM 데이터 추출(ABAP)</option><option>설비 지표 컨설팅</option><option>기타</option></select></label>
+  <label class="full">문의 내용<textarea id="fm" name="message" placeholder="SAP 버전, 플랜트 수, 원하는 지표 등을 적어 주세요"></textarea></label>
+  <label class="chk full"><input type="checkbox" id="fa" required>개인정보 수집·이용에 동의합니다 (문의 회신 목적)</label>
+  <div class="full"><button class="btn on" type="submit">문의 남기기</button></div>
+  <p id="msg" role="status"></p>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L37 20 L20 38 L3 20 Z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 24.5 C12.5 17 27.5 22 27.5 15.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>NPMS<small>SOLRI SYSTEM</small></a><p style="margin-top:12px">SAP PM 연계 설비관리 솔루션<br>SOLRI SYSTEM ERP 사업부</p></div>
+ <div><h5>솔루션</h5><a href="#solution">구성</a><a href="#features">주요 기능</a><a href="#kpi">관리 지표</a></div>
+ <div><h5>회사</h5><a href="#about">회사소개</a><a href="#cases">도입 사례</a><a href="#process">도입 절차</a></div>
+ <div><h5>지원</h5><a href="#support">FAQ</a><a href="#contact">도입 문의</a></div>
+ <p class="cp">상호 SOLRI SYSTEM · 사업자등록번호 <span class="tbd">{{확인 필요}}</span> · 주소 <span class="tbd">{{확인 필요}}</span><br>© 2026 SOLRI SYSTEM · NPMS</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const ic={
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/>',
+ cal:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v2M12 16v2"/>',
+ doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+
+$('mk').innerHTML=[['OEE','78.4%','+1.2%p',0],['MTBF','312h','+18h',0],['MTTR','2.6h','+0.3h',1],['PM 준수율','91%','+3%p',0]]
+ .map(([l,v,d,dn])=>`<div class="kpi"><small>${l}</small><strong>${v}</strong><div class="d${dn?' dn':''}">${d}</div></div>`).join('');
+const w=[14,11,17,9,12,8,6,10,7,5,8,4];
+const mx=Math.max(...w);
+$('mb').innerHTML=w.map((v,i)=>`<div class="${i==w.length-1?'hi':''}" style="height:${v/mx*100}%" title="${v}시간"></div>`).join('');
+$('mx').innerHTML=w.map((_,i)=>`<span>${i%3==0?'W'+(i+39):''}</span>`).join('');
+$('mo').innerHTML=[['가동률',89],['성능률',93],['품질률',94]].map(([l,v])=>`<div class="row" style="border:0;padding:0"><span>${l}</span><b>${v}%</b></div><div class="meter"><i style="width:${v}%"></i></div>`).join('');
+$('mn').innerHTML=[['프레스 #3 유압 누유','r','긴급'],['컨베이어 B 벨트 이탈','y','진행'],['냉각탑 팬 진동','y','진행'],['보일러 버너 점화','g','완료']]
+ .map(([t,c,s])=>`<div class="row"><span>${t}</span><span class="tag ${c}">${s}</span></div>`).join('');
+
+$('feat').innerHTML=[
+ ['chart','설비 현황 대시보드','플랜트·설비군별 OEE, MTBF, MTTR과 전주 대비 변화를 첫 화면에 보여줍니다.',['기간·플랜트·설비군 필터','지표 카드에서 상세 추이로 이동']],
+ ['bell','통지·고장 분석','고장 통지를 원인, 손상 코드, 설비별로 묶어 반복 고장을 찾습니다.',['긴급 통지 비율과 처리 시간','상위 고장 설비 순위']],
+ ['tool','오더 관리 현황','정비 오더의 계획·실적 시간, 백로그, 완료율을 작업장별로 봅니다.',['백로그 일수 추이','계획 대비 실적 공수']],
+ ['cal','예방정비 준수','예방정비 계획 대비 실행률과 지연 건을 기한별로 정리합니다.',['PM 준수율, 계획보전 비율','지연 오더 목록']],
+ ['coin','정비 비용','오더 단위 계획·실적 비용을 비교하고 설비별 비용 상위를 보여줍니다.',['계획 대비 실적 차이','설비·비용요소별 집계']],
+ ['doc','보고서 내려받기','주간·월간 회의자료에 바로 붙일 수 있는 표와 차트를 만듭니다.',['엑셀·이미지 내려받기','지표 정의서 첨부']]
+].map(([k,t,d,l])=>`<div class="card"><div class="ico">${svg(k)}</div><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const g=[['신뢰성',8,'MTBF, MTTR, 고장 건수, 정지시간'],['오더',7,'백로그, 완료율, 공수 실적'],['통지',6,'긴급 비율, 처리 시간'],['OEE',4,'가동률, 성능률, 품질률'],['예방정비',3,'PM 준수율, 계획보전'],['비용',2,'계획 대비 실적']];
+$('kg').innerHTML=g.map(([l,n,d])=>`<div class="kgr"><span>${l}</span><div class="t" title="${d}"><i style="width:${n/8*100}%"></i></div><b>${n}</b></div>`).join('')+`<div class="chips">${g.map(x=>`<span>${x[0]} · ${x[2]}</span>`).join('')}</div>`;
+$('tg').innerHTML=[['OEE',85,'이상'],['PM 준수율',90,'이상'],['계획보전 비율',85,'이상'],['긴급 정비 비율',10,'이하']]
+ .map(([l,v,s])=>`<div class="kgr"><span>${l}</span><div class="t"><i style="width:${v}%;background:var(--lime)"></i></div><b>${v}%</b></div><p class="note" style="margin:-6px 0 0">${s}</p>`).join('');
+
+$('flow').innerHTML=[
+ ['착수','범위와 지표 확정','플랜트, 설비 범위, 목표치를 정합니다.','1주 예시'],
+ ['설치','SAP 추출 프로그램 설치','ABAP 프로그램과 전송 방식을 설정합니다.','1~2주 예시'],
+ ['검증','데이터 검증','한 달치 데이터로 지표 값을 현업과 맞춰 봅니다.','2주 예시'],
+ ['운영','일일 운영 시작','배치를 매일 돌리고 화면을 엽니다.','이후 상시']
+].map(([s,b,p,t])=>`<div><small>${s}</small><b>${b}</b><p>${p}</p><small>${t}</small></div>`).join('');
+
+$('faq').innerHTML=[
+ ['SAP를 따로 고쳐야 하나요?','표준 테이블을 읽는 추출 프로그램 하나를 추가합니다. 표준 프로그램이나 데이터는 변경하지 않습니다.'],
+ ['실시간으로 볼 수 있나요?','기본은 하루 한 번 전송입니다. 주기는 배치 일정으로 조정할 수 있습니다.'],
+ ['어떤 SAP 버전을 지원하나요?','ECC와 S/4HANA 모두를 목표로 합니다. 버전별 검증 범위는 {{확인 필요}}입니다.'],
+ ['데이터는 어디에 저장되나요?','클라우드 데이터베이스 또는 고객사 서버 설치 중에서 정합니다. 보안 요건은 착수 단계에서 확인합니다.'],
+ ['QM 데이터도 다루나요?','현재 지표는 PM 중심입니다. 품질 통지 연계는 {{확인 필요}}입니다.']
+].map(([q,a])=>`<details><summary>${q}</summary><p>${a.replace(/\{\{확인 필요\}\}/g,'<span class="tbd">{{확인 필요}}</span>')}</p></details>`).join('');
+$('news').innerHTML=[['2026.12','NPMS 홈페이지를 열었습니다'],['2026.12','30개 설비 지표 정의서를 정리했습니다'],['2026.12','SAP PM 일일 추출 프로그램 초안을 마련했습니다']]
+ .map(([d,t])=>`<a href="#support"><span>${d}</span>${t}</a>`).join('');
+
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const m=$('msg');
+ if(!$('fc').value.trim()||!$('fn').value.trim()||!/^\S+@\S+\.\S+$/.test($('fe').value)){m.style.color='#c2410c';m.textContent='회사명, 담당자, 이메일을 확인해 주세요.';return}
+ if(!$('fa').checked){m.style.color='#c2410c';m.textContent='개인정보 수집·이용 동의가 필요합니다.';return}
+ m.style.color='';m.textContent='입력 내용을 확인했습니다. 이 페이지는 시안이라 실제로 전송되지는 않습니다.';
+});
+}
+</script>
+</body>
+</html>
