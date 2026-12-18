@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NPMS-1 관리자</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--bg:#f4f7fb;--ink:#0d2340;--mute:#475569;--line:#e4eaf3;--line2:#cfd8e6;--blue:#1f5fd0;--navy:#0d2340;--soft:#eaf1fd;--bl:#bcd1f5;--red:#c2410c;--amb:#a16207;--ok:#15803d;--sh:0 1px 2px rgba(13,35,64,.05),0 10px 26px rgba(13,35,64,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+a{color:var(--blue)}
+h1,h2,h3{margin:0;letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:#fff;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+textarea{min-height:90px;resize:vertical}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.btn.on{background:linear-gradient(100deg,#1f5fd0 10%,#2b78e4 45%,#14305a 92%);color:#fff;border-color:transparent}
+.btn.del{color:var(--red);border-color:#fed7c3}
+.btn:disabled{opacity:.5;cursor:default}
+header{background:linear-gradient(160deg,#16375f 0%,#0d2340 62%);color:#fff}
+header .w{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+.logo svg{width:26px;height:26px}
+.logo small{font-weight:600;font-size:12px;color:#a9b8cf;border-left:1px solid #ffffff33;padding-left:10px}
+header .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+header .btn{background:transparent;color:#fff;border-color:#ffffff44;text-decoration:none}
+.logo{white-space:nowrap}
+@media(max-width:600px){header .sp a.btn{display:none}}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);background:#fff;overflow-x:auto}
+nav.tabs .w{display:flex;gap:4px;width:100%}
+nav.tabs button{border:0;background:none;padding:14px 14px;font-weight:700;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:var(--blue);border-color:var(--blue)}
+main.w{padding-top:24px;padding-bottom:60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stats button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;box-shadow:var(--sh)}
+.stats button[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
+.stats small{display:block;color:var(--mute);font-size:13px}
+.stats b{font-size:26px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bar input{flex:1 1 220px;width:auto}
+.list{display:grid;gap:10px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.item>button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.item .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t span{font-weight:500;color:var(--mute)}
+.item time{color:var(--mute);font-size:13px}
+@media(max-width:600px){.item>button{grid-template-columns:minmax(0,1fr) auto}.item time{grid-column:1/-1}}
+.tag{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid}
+.tag.new{color:var(--blue);background:var(--soft);border-color:var(--bl)}
+.tag.progress{color:var(--amb);background:#fef9e7;border-color:#fde68a}
+.tag.done{color:var(--ok);background:#ecfdf3;border-color:#bbf7d0}
+.tag.spam{color:var(--mute);background:#f1f5f9;border-color:var(--line2)}
+.det{border-top:1px solid var(--line);padding:16px;display:grid;gap:14px;background:#fbfcfe}
+.det dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:6px 12px;margin:0}
+.det dt{color:var(--mute)}.det dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row select{width:auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute);font-weight:600}
+.nt{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:8px;align-items:center}
+@media(max-width:600px){.nt{grid-template-columns:minmax(0,1fr) auto}.nt input:nth-child(2){grid-column:1/-1;grid-row:2}}
+.ic{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;cursor:pointer}
+.msg{min-height:1.5em;font-size:14px;margin:10px 0 0}
+.msg.err{color:var(--red)}.msg.ok{color:var(--ok)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.login{max-width:400px;margin:10vh auto;padding:28px}
+.login h1{font-size:24px;margin-bottom:6px}
+.login p{color:var(--mute);margin:0 0 18px}
+.kv{display:grid;grid-template-columns:10em minmax(0,1fr);gap:10px;margin:0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.hint{color:var(--mute);font-size:13.5px;margin:6px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <a class="logo" href="../" title="홈페이지로"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L37 20 L20 38 L3 20 Z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12.5 24.5 C12.5 17 27.5 22 27.5 15.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>NPMS-1<small>관리자</small></a>
+ <div class="sp"><a class="btn" href="../" target="_blank" rel="noopener">홈페이지 보기</a><button class="btn" id="out" hidden>로그아웃</button></div>
+</div></header>
+
+<section id="loginBox" class="card login" hidden>
+ <h1>관리자 로그인</h1>
+ <p>Vercel에 설정한 관리자 비밀번호(ADMIN_PASSWORD)를 입력하세요.</p>
+ <form id="lf">
+  <label>비밀번호<input id="pw" type="password" autocomplete="current-password" required></label>
+  <div style="margin-top:14px"><button class="btn on" type="submit" style="width:100%">로그인</button></div>
+  <p class="msg err" id="lmsg" role="status"></p>
+ </form>
+</section>
+
+<div id="app" hidden>
+<nav class="tabs" aria-label="관리 메뉴"><div class="w" role="tablist">
+ <button role="tab" data-t="inq" aria-selected="true">문의 관리</button>
+ <button role="tab" data-t="co" aria-selected="false">회사 정보</button>
+ <button role="tab" data-t="nt" aria-selected="false">공지사항</button>
+ <button role="tab" data-t="sys" aria-selected="false">DB 상태</button>
+</div></nav>
+<main class="w">
+
+<section data-p="inq">
+ <div class="stats" id="stats"></div>
+ <div class="bar">
+  <input id="kw" type="search" placeholder="회사명, 담당자, 이메일, 내용 검색">
+  <button class="btn" id="reload">새로고침</button>
+  <button class="btn" id="csv">CSV 내려받기</button>
+ </div>
+ <div class="list" id="list"></div>
+ <p class="msg" id="imsg" role="status"></p>
+</section>
+
+<section data-p="co" hidden>
+ <form class="card" id="cf">
+  <h2 style="font-size:20px;margin-bottom:4px">회사 정보</h2>
+  <p class="hint" style="margin-bottom:16px">홈페이지의 회사 개요, 도입 문의 연락처, 하단 사업자 정보에 들어갑니다. 비워 두면 홈페이지에 "확인 필요"로 보입니다.</p>
+  <div class="grid2" id="cfields"></div>
+  <div style="margin-top:16px"><button class="btn on" type="submit">저장</button></div>
+  <p class="msg" id="cmsg" role="status"></p>
+ </form>
+</section>
+
+<section data-p="nt" hidden>
+ <form class="card" id="nf">
+  <h2 style="font-size:20px;margin-bottom:4px">공지사항</h2>
+  <p class="hint" style="margin-bottom:16px">위에 있는 공지가 홈페이지에 먼저 보입니다. 최대 30개.</p>
+  <div class="list" id="nlist"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" type="button" id="nadd">공지 추가</button><button class="btn on" type="submit">저장</button></div>
+  <p class="msg" id="nmsg" role="status"></p>
+ </form>
+</section>
+
+<section data-p="sys" hidden>
+ <div class="card">
+  <h2 style="font-size:20px;margin-bottom:12px">DB 상태</h2>
+  <dl class="kv" id="sys"></dl>
+  <p class="hint">DB는 Vercel 프로젝트에 연결된 Neon Postgres를 씁니다. 표(inquiries, site_content)는 첫 접속 때 자동으로 만들어집니다.</p>
+ </div>
+</section>
+
+</main>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={new:'신규',progress:'진행 중',done:'완료',spam:'스팸'};
+const CO=[['name','회사명'],['ceo','대표자'],['founded','설립'],['address','주소'],['phone','전화'],['email','이메일'],['hours','운영 시간'],['bizno','사업자등록번호']];
+let token='';
+try{token=sessionStorage.getItem('npms_admin')||''}catch(e){}
+let rows=[],filter='',open=new Set(),notices=[];
+
+async function api(path,opt={}){
+ const r=await fetch(path,{...opt,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opt.headers||{})}});
+ let j={};try{j=await r.json()}catch(e){}
+ if(r.status===401&&path!=='/api/login'){logout();throw new Error('다시 로그인해 주세요')}
+ if(!r.ok)throw new Error(j.error||('오류 '+r.status));
+ return j;
+}
+function say(el,t,ok){el.textContent=t;el.className='msg '+(ok?'ok':'err')}
+function show(){ $('loginBox').hidden=!!token; $('app').hidden=!token; $('out').hidden=!token; if(token)loadAll(); else $('pw').focus() }
+function logout(){token='';try{sessionStorage.removeItem('npms_admin')}catch(e){};show()}
+
+$('lf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ try{const j=await api('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});token=j.token;try{sessionStorage.setItem('npms_admin',token)}catch(e){};$('pw').value='';$('lmsg').textContent='';show()}
+ catch(err){say($('lmsg'),err.message)}
+});
+$('out').addEventListener('click',logout);
+
+document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);
+ if(b.dataset.t==='sys')loadSys();
+}));
+
+/* 문의 */
+async function loadInq(){
+ try{
+  const p=new URLSearchParams();if(filter)p.set('status',filter);if($('kw').value.trim())p.set('q',$('kw').value.trim());
+  const j=await api('/api/inquiries?'+p);rows=j.rows;drawStats(j.counts);drawList();$('imsg').textContent='';
+ }catch(err){say($('imsg'),err.message)}
+}
+function drawStats(c){
+ const all=Object.values(c).reduce((a,b)=>a+b,0);
+ $('stats').innerHTML=[['','전체',all],['new','신규',c.new||0],['progress','진행 중',c.progress||0],['done','완료',c.done||0]]
+  .map(([k,l,n])=>`<button data-f="${k}" aria-pressed="${filter===k}"><small>${l}</small><b>${n}</b></button>`).join('');
+}
+$('stats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;loadInq()});
+const fmt=d=>{const x=new Date(d);return `${x.getFullYear()}.${String(x.getMonth()+1).padStart(2,'0')}.${String(x.getDate()).padStart(2,'0')} ${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`};
+function drawList(){
+ if(!rows.length){$('list').innerHTML='<div class="empty card">조건에 맞는 문의가 없습니다.</div>';return}
+ $('list').innerHTML=rows.map(r=>`<div class="item" data-id="${r.id}">
+  <button aria-expanded="${open.has(r.id)}"><time>${fmt(r.created_at)}</time><span class="t">${esc(r.company)} <span>· ${esc(r.name)} · ${esc(r.topic)}</span></span><span class="tag ${esc(r.status)}">${ST[r.status]||esc(r.status)}</span></button>
+  <div class="det" ${open.has(r.id)?'':'hidden'}>
+   <dl><dt>회사명</dt><dd>${esc(r.company)}</dd><dt>담당자</dt><dd>${esc(r.name)}</dd><dt>이메일</dt><dd><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></dd><dt>연락처</dt><dd>${esc(r.phone)||'-'}</dd><dt>관심 분야</dt><dd>${esc(r.topic)}</dd><dt>내용</dt><dd>${esc(r.message)||'-'}</dd></dl>
+   <label>처리 메모<textarea data-memo>${esc(r.memo)}</textarea></label>
+   <div class="row"><select data-st aria-label="상태">${Object.entries(ST).map(([k,l])=>`<option value="${k}" ${k===r.status?'selected':''}>${l}</option>`).join('')}</select>
+    <button class="btn on" data-save>저장</button><button class="btn del" data-del>삭제</button><span class="msg" data-m></span></div>
+  </div></div>`).join('');
+}
+$('list').addEventListener('click',async e=>{
+ const it=e.target.closest('.item');if(!it)return;const id=Number(it.dataset.id);
+ if(e.target.closest('.item>button')){open.has(id)?open.delete(id):open.add(id);const d=it.querySelector('.det');d.hidden=!open.has(id);it.querySelector('.item>button').setAttribute('aria-expanded',open.has(id));return}
+ const m=it.querySelector('[data-m]');
+ if(e.target.closest('[data-save]')){
+  try{await api('/api/inquiries',{method:'PATCH',body:JSON.stringify({id,status:it.querySelector('[data-st]').value,memo:it.querySelector('[data-memo]').value})});say(m,'저장했습니다',1);setTimeout(loadInq,600)}catch(err){say(m,err.message)}
+ }
+ if(e.target.closest('[data-del]')){
+  const b=e.target.closest('[data-del]');
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='한 번 더 누르면 삭제';setTimeout(()=>{b.dataset.c='';b.textContent='삭제'},4000);return}
+  try{await api('/api/inquiries?id='+id,{method:'DELETE'});open.delete(id);loadInq()}catch(err){say(m,err.message)}
+ }
+});
+let kt;$('kw').addEventListener('input',()=>{clearTimeout(kt);kt=setTimeout(loadInq,300)});
+$('reload').addEventListener('click',loadInq);
+$('csv').addEventListener('click',()=>{
+ const h=['접수일시','상태','회사명','담당자','이메일','연락처','관심 분야','내용','메모'];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const lines=[h.map(q).join(',')].concat(rows.map(r=>[fmt(r.created_at),ST[r.status]||r.status,r.company,r.name,r.email,r.phone,r.topic,r.message,r.memo].map(q).join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv'}));a.download='npms-문의-'+new Date().toLocaleDateString('sv')+'.csv';a.click();
+});
+
+/* 회사 정보 · 공지 */
+async function loadContent(){
+ try{
+  const c=await api('/api/content');
+  $('cfields').innerHTML=CO.map(([k,l])=>`<label>${l}<input id="co_${k}" value="${esc(c.company[k])}"></label>`).join('');
+  notices=c.notices.map(n=>({...n}));drawNotices();
+ }catch(err){say($('cmsg'),err.message)}
+}
+$('cf').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const company=Object.fromEntries(CO.map(([k])=>[k,$('co_'+k).value]));
+ try{await api('/api/content',{method:'PUT',body:JSON.stringify({company})});say($('cmsg'),'저장했습니다. 홈페이지에 바로 반영됩니다.',1)}catch(err){say($('cmsg'),err.message)}
+});
+function syncNotices(){document.querySelectorAll('#nlist .nt').forEach((r,i)=>{notices[i].date=r.querySelector('[data-d]').value;notices[i].title=r.querySelector('[data-t]').value})}
+function drawNotices(){
+ $('nlist').innerHTML=notices.map((n,i)=>`<div class="nt" data-i="${i}"><input data-d value="${esc(n.date)}" placeholder="2026.12" aria-label="날짜"><input data-t value="${esc(n.title)}" placeholder="공지 제목" aria-label="제목"><div class="row" style="flex-wrap:nowrap"><button type="button" class="ic" data-up aria-label="위로">↑</button><button type="button" class="ic" data-x aria-label="삭제">×</button></div></div>`).join('')||'<p class="empty">공지가 없습니다.</p>';
+}
+$('nlist').addEventListener('click',e=>{
+ const r=e.target.closest('.nt');if(!r)return;syncNotices();const i=Number(r.dataset.i);
+ if(e.target.closest('[data-x]'))notices.splice(i,1);
+ else if(e.target.closest('[data-up]')&&i>0)[notices[i-1],notices[i]]=[notices[i],notices[i-1]];
+ else return;drawNotices();
+});
+$('nadd').addEventListener('click',()=>{syncNotices();const d=new Date();notices.unshift({date:`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}`,title:''});drawNotices();document.querySelector('#nlist [data-t]').focus()});
+$('nf').addEventListener('submit',async e=>{
+ e.preventDefault();syncNotices();
+ try{const c=await api('/api/content',{method:'PUT',body:JSON.stringify({notices})});notices=c.notices;drawNotices();say($('nmsg'),'저장했습니다. 홈페이지에 바로 반영됩니다.',1)}catch(err){say($('nmsg'),err.message)}
+});
+
+async function loadSys(){
+ try{const h=await api('/api/health');
+  $('sys').innerHTML=`<dt>DB 연결</dt><dd>${h.db?'<b style="color:var(--ok)">정상</b>':'<b style="color:var(--red)">안 됨</b> · '+esc(h.dbError||'')}</dd><dt>관리자 비밀번호</dt><dd>${h.admin?'설정됨':'설정 안 됨'}</dd><dt>확인 시각</dt><dd>${fmt(new Date())}</dd>`;
+ }catch(err){$('sys').innerHTML=`<dt>오류</dt><dd>${esc(err.message)}</dd>`}
+}
+
+function loadAll(){loadInq();loadContent()}
+show();
+}
+</script>
+</body>
+</html>
